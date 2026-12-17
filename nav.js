@@ -1,6 +1,6 @@
 /**
-- Sprawdza, czy w danym miesiącu panuje noc w okolicach Kazunia.
-- Przybliżone godziny wschodu i zachodu dla środka każdego miesiąca.
+ * Sprawdza, czy w danym miesiącu panuje noc w okolicach Kazunia.
+ * Przybliżone godziny wschodu i zachodu dla środka każdego miesiąca.
  */
 function isNightTime() {
     const now = new Date();
@@ -33,9 +33,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. Szablon Nagłówka z pozycjami w menu (z owiniętymi tekstami w <span> dla animacji kafelków)
     const headerHTML = `
         <nav>
-        <a href="index.html" class="logo">
-    <span>Parafia Matki Bożej Szkaplerznej w Kazuniu Bielany</span>
-</a>
+            <a href="index.html" class="logo">
+                <span>Parafia Matki Bożej Szkaplerznej w Kazuniu Bielany</span>
+            </a>
 
             <ul class="nav-links">
                 <li><a href="ogloszenia.html"><span>Ogłoszenia</span></a></li>
@@ -49,6 +49,11 @@ document.addEventListener("DOMContentLoaded", function () {
             </ul>
 
             <div class="header-actions" style="display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                <a href="jubileusz.html" class="theme-toggle jubileusz-nav-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                    <span>🎉</span>
+                    <span>JUBILEUSZ 550</span>
+                </a>
+
                 <a href="transmisja.html" class="theme-toggle stream-nav-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
                     <span>📺</span>
                     <span>Transmisja</span>
@@ -72,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p>📞 <strong>Wikariusz ks. Jerzy Zychla:</strong> <a href="tel:+48603592841" style="color: inherit; text-decoration: underline;">603 592 841</a></p>
                 <p>✉️ E-mail: <a href="mailto:parafiakazun@parafiakazun.pl" style="color: inherit; text-decoration: underline;">parafiakazun@parafiakazun.pl</a></p>
                 <p>💳 Nr konta: <span style="font-family: monospace; font-weight: bold;">27 8009 1046 0017 4600 2002 0001</span></p>
-                
+
                 <!-- Wyraziste, kolorowe ikony Facebooka i YouTube pod numerem konta -->
                 <div style="margin: 1.2rem 0; display: flex; justify-content: center; gap: 1.2rem;">
                     <!-- Facebook -->
@@ -86,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
 
                 <p style="font-size: 0.9rem; opacity: 0.85; margin-top: 0.6rem;">💻 Administrator strony: <a href="mailto:parafiakazunbielany@gmail.com" style="color: inherit; text-decoration: underline;">parafiakazunbielany@gmail.com</a></p>
-                
+
                 <div style="margin-top: 1.2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
                     <a href="teksty.html#rodo" style="color: var(--accent-gold, #c5a059); font-weight: bold; text-decoration: underline;">
                         ⚖️ Polityka Prywatności (RODO)
@@ -130,9 +135,9 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.insertAdjacentHTML("beforeend", cookieHTML);
     }
 
-    // Automatyczne podświetlanie aktywnej podstrony w menu i przycisku transmisji
+    // Automatyczne podświetlanie aktywnej podstrony w menu, jubileuszu i przycisku transmisji
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
-    const navLinks = document.querySelectorAll(".nav-links a, .stream-nav-btn");
+    const navLinks = document.querySelectorAll(".nav-links a, .stream-nav-btn, .jubileusz-nav-btn");
 
     navLinks.forEach(link => {
         const linkPage = link.getAttribute("href");
