@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8KFWFQ9SMJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8KFWFQ9SMJ');
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUBILEUSZ 550 - Parafia Kazuń Bielany</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Podpięcie głównego pliku stylów -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Nadpisanie dwukolumnowego układu z main w style.css */
+        main.page-container {
+            display: block;
+            max-width: 1000px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title h1 {
+            font-family: 'Georgia', serif;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .page-title p {
+            opacity: 0.85;
+            font-size: 0.92rem;
+        }
+
+        .hero-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.2);
+            border-left: 5px solid var(--accent-gold);
+            padding: 1.5rem;
+            border-radius: 14px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-box h2 {
+            color: var(--accent-gold);
+            font-family: 'Georgia', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-box p {
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .section-title {
+            color: var(--accent-gold);
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+            margin: 1.8rem 0 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .jubileusz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .jubileusz-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.2);
+            border-radius: 14px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .jubileusz-card h3 {
+            color: var(--accent-gold);
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .jubileusz-card p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            opacity: 0.92;
+        }
+
+        details {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.2);
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            padding: 0.9rem 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        details[open] {
+            border-color: var(--accent-gold);
+        }
+
+        summary {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--text-color);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '＋';
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        details[open] summary::after {
+            content: '－';
+        }
+
+        details[open] summary {
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed rgba(214, 158, 46, 0.25);
+            padding-bottom: 0.6rem;
+            color: var(--accent-gold);
+        }
+
+        .details-content p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .page-title h1 {
+                font-size: 1.25rem;
+            }
+            .hero-box,
+            .jubileusz-card {
+                padding: 1.1rem;
+            }
+            details {
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamiczny nagłówek ładowany przez nav.js -->
+    <header id="main-header"></header>
+
+    <!-- Zawartość Główna -->
+    <main class="page-container">
+
+        <div class="page-title">
+            <h1>JUBILEUSZ 550</h1>
+            <p>Obchody, wydarzenia, historia oraz materiały związane z jubileuszem</p>
+        </div>
+
+        <!-- Wprowadzenie -->
+        <section class="hero-box">
+            <h2>✨ Wspólne świętowanie Jubileuszu 550</h2>
+            <p>
+                Zapraszamy wszystkich parafian, gości oraz sympatyków do wspólnego udziału w wydarzeniach
+                związanych z Jubileuszem 550. Na tej podstronie będziemy gromadzić zapowiedzi uroczystości,
+                program spotkań, materiały historyczne oraz relacje z przygotowań i obchodów.
+            </p>
+        </section>
+
+        <!-- Główne działy -->
+        <section>
+            <h2 class="section-title">📌 Najważniejsze działy</h2>
+
+            <div class="jubileusz-grid">
+                <article class="jubileusz-card">
+                    <h3>📅 Harmonogram i wydarzenia</h3>
+                    <p>
+                        Terminy uroczystych Mszy Świętych, nabożeństw, spotkań wspólnotowych oraz inicjatyw
+                        towarzyszących jubileuszowi.
+                    </p>
+                </article>
+
+                <article class="jubileusz-card">
+                    <h3>📜 Dzieje i pamięć miejsca</h3>
+                    <p>
+                        Zarys historii, dawne dokumenty i mapy, ciekawostki archiwalne oraz świadectwa
+                        ciągłości życia wspólnoty.
+                    </p>
+                </article>
+
+                <article class="jubileusz-card">
+                    <h3>🖼️ Galeria i relacje</h3>
+                    <p>
+                        Zdjęcia, nagrania oraz podsumowania wydarzeń — zapraszamy również do zaglądania
+                        do działu <a href="galerie.html" style="color: var(--accent-gold); font-weight: 600;">Galerie</a>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Rozwijane sekcje -->
+        <section>
+            <h2 class="section-title">🕊️ Szczegóły i zapowiedzi</h2>
+
+            <details>
+                <summary>Zapowiedzi i komunikaty jubileuszowe</summary>
+                <div class="details-content">
+                    <p>
+                        Aktualne komunikaty dotyczące przygotowań i obchodów będą pojawiać się w tym miejscu
+                        oraz w bieżących ogłoszeniach parafialnych.
+                    </p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Inicjatywy i przygotowania wspólnoty</summary>
+                <div class="details-content">
+                    <p>
+                        Informacje o pracach porządkowych, oprawie liturgicznej, grupach parafialnych
+                        oraz sposobach włączenia się w przygotowania.
+                    </p>
+                </div>
+            </details>
+        </section>
+
+    </main>
+
+    <!-- Stopka ładowana przez nav.js -->
+    <footer id="main-footer"></footer>
+
+    <!-- Wczytanie zewnętrznej nawigacji oraz wspólnego trybu nocnego -->
+    <script src="nav.js"></script>
+</body>
+</html>
