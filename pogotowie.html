@@ -1,1 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8KFWFQ9SMJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8KFWFQ9SMJ');
+</script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pogotowie Modlitewne - Parafia Kazuń Bielany</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        main.page-container {
+            display: block;
+            max-width: 900px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title h1 {
+            font-family: 'Georgia', serif;
+            color: var(--accent-gold, #d69e2e);
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .page-title p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.25);
+            border-left: 5px solid var(--accent-gold, #d69e2e);
+            border-radius: 14px;
+            padding: 1.4rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-note {
+            font-size: 0.88rem;
+            opacity: 0.82;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-card label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            font-size: 0.92rem;
+        }
+
+        .form-card textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.7rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid rgba(214, 158, 46, 0.35);
+            background: transparent;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: var(--accent-gold, #d69e2e);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #form-status {
+            margin-top: 0.8rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--accent-gold, #d69e2e);
+            font-family: 'Georgia', serif;
+            font-size: 1.25rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .intencja-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.2);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.9rem;
+            box-shadow: var(--shadow);
+        }
+
+        .intencja-tresc {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            white-space: pre-wrap;
+        }
+
+        .intencja-meta {
+            font-size: 0.82rem;
+            opacity: 0.75;
+            font-style: italic;
+            text-align: right;
+        }
+
+        .loading {
+            text-align: center;
+            opacity: 0.7;
+            padding: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <main class="page-container">
+        <div class="page-title">
+            <h1>🙏 Pogotowie Modlitewne</h1>
+            <p>Zostaw swoją intencję – wspólnie otaczamy ją modlitwą w naszej parafii</p>
+        </div>
+
+        <section class="form-card">
+            <p class="form-note">Intencje są publikowane anonimowo.</p>
+            <form id="intencja-form">
+                <label for="tresc">Treść intencji modlitewnej *</label>
+                <textarea id="tresc" placeholder="Wpisz swoją prośbę lub podziękowanie..." required maxlength="1000"></textarea>
+
+                <button type="submit" class="btn-submit" id="submit-btn">Wyślij intencję</button>
+                <div id="form-status"></div>
+            </form>
+        </section>
+
+        <h2 class="section-title">Intencje powierzone modlitwie</h2>
+        <div id="intencje-lista">
+            <div class="loading">Ładowanie intencji...</div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+
+    <script src="nav.js"></script>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbw_TIGltgu1PqSGl2YvlW9gUZDqkxgSSG6iqlqm2wpk4yfZUQb9C_xRBhinHThZ6JMwXQ/exec';
+
+        const listaEl = document.getElementById('intencje-lista');
+        const form = document.getElementById('intencja-form');
+        const statusEl = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        async function pobierzIntencje() {
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+
+                if (!data.ok || !data.intencje.length) {
+                    listaEl.innerHTML = '<div class="loading">Brak intencji. Bądź pierwszą osobą, która doda swoją prośbę.</div>';
+                    return;
+                }
+
+                listaEl.innerHTML = data.intencje.map(item => `
+                    <article class="intencja-card">
+                        <div class="intencja-tresc">${escapeHtml(item.tresc)}</div>
+                        <div class="intencja-meta">${escapeHtml(item.data)}</div>
+                    </article>
+                `).join('');
+            } catch (e) {
+                listaEl.innerHTML = '<div class="loading">Nie udało się pobrać intencji. Spróbuj odświeżyć stronę.</div>';
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            statusEl.style.color = 'var(--text-color)';
+            statusEl.textContent = 'Wysyłanie...';
+
+            const payload = {
+                tresc: document.getElementById('tresc').value
+            };
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    statusEl.style.color = 'var(--accent-gold, #d69e2e)';
+                    statusEl.textContent = data.message;
+                    form.reset();
+                    if (data.status === 'OK') {
+                        pobierzIntencje();
+                    }
+                } else {
+                    statusEl.style.color = '#e53e3e';
+                    statusEl.textContent = data.error || 'Wystąpił błąd.';
+                }
+            } catch (err) {
+                statusEl.style.color = '#e53e3e';
+                statusEl.textContent = 'Nie udało się wysłać intencji. Sprawdź połączenie.';
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        pobierzIntencje();
+    </script>
+</body>
+</html>
