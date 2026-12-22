@@ -43,6 +43,14 @@
             font-size: 0.95rem;
         }
 
+        .section-heading {
+            font-family: 'Georgia', serif;
+            color: var(--accent-gold, #d69e2e);
+            font-size: 1.35rem;
+            margin: 2.2rem 0 0.8rem;
+            text-align: center;
+        }
+
         .form-card {
             background: var(--card-bg);
             border: 1px solid rgba(214, 158, 46, 0.25);
@@ -55,6 +63,7 @@
 
         .form-note {
             font-size: 0.88rem;
+            line-height: 1.55;
             opacity: 0.82;
             margin-bottom: 0.9rem;
         }
@@ -66,6 +75,7 @@
             font-size: 0.92rem;
         }
 
+        .form-card input[type="text"],
         .form-card textarea {
             width: 100%;
             box-sizing: border-box;
@@ -77,6 +87,9 @@
             font-family: inherit;
             font-size: 0.95rem;
             margin-bottom: 1rem;
+        }
+
+        .form-card textarea {
             min-height: 120px;
             resize: vertical;
         }
@@ -102,10 +115,45 @@
             cursor: not-allowed;
         }
 
-        #form-status {
+        .form-status {
             margin-top: 0.8rem;
             font-size: 0.92rem;
             font-weight: 600;
+        }
+
+        .testimony-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .testimony-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(214, 158, 46, 0.22);
+            border-radius: 12px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: var(--shadow);
+        }
+
+        .testimony-text {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin-bottom: 0.6rem;
+        }
+
+        .testimony-meta {
+            font-size: 0.85rem;
+            opacity: 0.75;
+            font-style: italic;
+        }
+
+        .loading-text {
+            text-align: center;
+            opacity: 0.75;
+            font-size: 0.92rem;
+            padding: 1rem;
         }
     </style>
 </head>
@@ -119,16 +167,39 @@
             <p>Zostaw swoją intencję – może ją napisać każdy, kto potrzebuje wsparcia modlitewnego.</p>
         </div>
 
+        <!-- FORMULARZ 1: INTENCJE -->
         <section class="form-card">
-            <p class="form-note">Intencje są anonimowe, nie są publikowane na stronie i trafiają co miesiąc do Wspólnoty Adoracji Najświętszego Sakramentu, która przekazuje je wprost do Jezusa podczas Adoracji nocnej w I Piątek. Intencje nie są ograniczone ramami parafii, może je napisać każdy, kto potrzebuje wsparcia modlitewnego. Bóg nie ma ograniczeń, więc modlitwa także ich nie ma.</p>
+            <p class="form-note">Intencje są anonimowe, nie są publikowane na stronie i trafiają co miesiąc do Wspólnoty Adoracji Najświętszego Sakramentu, która przekazuje je wprost do Jezusa podczas Adoracji nocnej w I Piątek miesiąca. Intencje nie są ograniczone ramami parafii, może je napisać każdy, kto potrzebuje wsparcia modlitewnego. Bóg nie ma ograniczeń, więc modlitwa także ich nie ma.</p>
             <form id="intencja-form">
                 <label for="tresc">Treść intencji modlitewnej *</label>
                 <textarea id="tresc" placeholder="Wpisz swoją prośbę lub podziękowanie..." required maxlength="1000"></textarea>
 
                 <button type="submit" class="btn-submit" id="submit-btn">Wyślij intencję</button>
-                <div id="form-status"></div>
+                <div id="form-status" class="form-status"></div>
             </form>
         </section>
+
+        <!-- FORMULARZ 2: ŚWIADECTWA ŁASK -->
+        <h2 class="section-heading">✨ Podziel się świadectwem łaski</h2>
+        <section class="form-card">
+            <p class="form-note">Jeśli doświadczyłeś/aś łaski od Jezusa lub wysłuchanej modlitwy, podziel się tym z innymi. Świadectwa są publikowane na stronie po zatwierdzeniu przez moderatora.</p>
+            <form id="swiadectwo-form">
+                <label for="sw-podpis">Podpis (opcjonalnie, domyślnie „Anonim”)</label>
+                <input type="text" id="sw-podpis" placeholder="np. M., Rodzina z Kazunia..." maxlength="60">
+
+                <label for="sw-tresc">Treść świadectwa *</label>
+                <textarea id="sw-tresc" placeholder="Opisz otrzymaną łaskę..." required maxlength="2000"></textarea>
+
+                <button type="submit" class="btn-submit" id="sw-submit-btn">Wyślij świadectwo</button>
+                <div id="sw-form-status" class="form-status"></div>
+            </form>
+        </section>
+
+        <!-- LISTA ZATWIERDZONYCH ŚWIADECTW -->
+        <h2 class="section-heading">📖 Świadectwa wysłuchanych modlitw</h2>
+        <div id="swiadectwa-lista" class="testimony-list">
+            <div class="loading-text">Ładowanie świadectw...</div>
+        </div>
     </main>
 
     <footer id="main-footer"></footer>
@@ -137,6 +208,7 @@
     <script>
         const API_URL = 'https://script.google.com/macros/s/AKfycbw_TIGltgu1PqSGl2YvlW9gUZDqkxgSSG6iqlqm2wpk4yfZUQb9C_xRBhinHThZ6JMwXQ/exec';
 
+        // 1. Wysyłka intencji
         const form = document.getElementById('intencja-form');
         const statusEl = document.getElementById('form-status');
         const submitBtn = document.getElementById('submit-btn');
@@ -148,6 +220,7 @@
             statusEl.textContent = 'Wysyłanie...';
 
             const payload = {
+                typ: 'intencja',
                 tresc: document.getElementById('tresc').value
             };
 
@@ -174,6 +247,83 @@
                 submitBtn.disabled = false;
             }
         });
+
+        // 2. Wysyłka świadectwa
+        const swForm = document.getElementById('swiadectwo-form');
+        const swStatusEl = document.getElementById('sw-form-status');
+        const swSubmitBtn = document.getElementById('sw-submit-btn');
+
+        swForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            swSubmitBtn.disabled = true;
+            swStatusEl.style.color = 'var(--text-color)';
+            swStatusEl.textContent = 'Wysyłanie...';
+
+            const payload = {
+                typ: 'swiadectwo',
+                podpis: document.getElementById('sw-podpis').value,
+                tresc: document.getElementById('sw-tresc').value
+            };
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    swStatusEl.style.color = 'var(--accent-gold, #d69e2e)';
+                    swStatusEl.textContent = data.message;
+                    swForm.reset();
+                } else {
+                    swStatusEl.style.color = '#e53e3e';
+                    swStatusEl.textContent = data.error || 'Wystąpił błąd.';
+                }
+            } catch (err) {
+                swStatusEl.style.color = '#e53e3e';
+                swStatusEl.textContent = 'Nie udało się wysłać świadectwa. Sprawdź połączenie.';
+            } finally {
+                swSubmitBtn.disabled = false;
+            }
+        });
+
+        // 3. Pobieranie zatwierdzonych świadectw
+        async function pobierzSwiadectwa() {
+            const listaEl = document.getElementById('swiadectwa-lista');
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+
+                if (!data.ok || !Array.isArray(data.swiadectwa) || data.swiadectwa.length === 0) {
+                    listaEl.innerHTML = '<div class="loading-text">Brak opublikowanych świadectw. Bądź pierwszą osobą, która podzieli się łaską!</div>';
+                    return;
+                }
+
+                listaEl.innerHTML = '';
+                data.swiadectwa.forEach(item => {
+                    const card = document.createElement('article');
+                    card.className = 'testimony-card';
+
+                    const textEl = document.createElement('div');
+                    textEl.className = 'testimony-text';
+                    textEl.textContent = item.tresc;
+
+                    const metaEl = document.createElement('div');
+                    metaEl.className = 'testimony-meta';
+                    metaEl.textContent = `— ${item.podpis}${item.data ? ' (' + item.data + ')' : ''}`;
+
+                    card.appendChild(textEl);
+                    card.appendChild(metaEl);
+                    listaEl.appendChild(card);
+                });
+            } catch (err) {
+                listaEl.innerHTML = '<div class="loading-text">Nie udało się wczytać świadectw.</div>';
+            }
+        }
+
+        pobierzSwiadectwa();
     </script>
 </body>
 </html>
