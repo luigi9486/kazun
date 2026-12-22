@@ -1,6 +1,6 @@
 /**
- * Sprawdza, czy w danym miesiącu panuje noc w okolicach Kazunia.
- * Przybliżone godziny wschodu i zachodu dla środka każdego miesiąca.
+- Sprawdza, czy w danym miesiącu panuje noc w okolicach Kazunia.
+- Przybliżone godziny wschodu i zachodu dla środka każdego miesiąca.
  */
 function isNightTime() {
     const now = new Date();
@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <ul class="nav-links">
                 <li><a href="ogloszenia.html"><span>Ogłoszenia</span></a></li>
                 <li><a href="intencje.html"><span>Intencje mszalne</span></a></li>
+                <li><a href="pogotowie.html"><span>Pogotowie modlitewne</span></a></li>
                 <li><a href="msze.html"><span>Msze Święte; Nabożeństwa</span></a></li>
                 <li><a href="kancelaria.html"><span>Kancelaria; kontakt</span></a></li>
                 <li><a href="grupy.html"><span>Grupy</span></a></li>
