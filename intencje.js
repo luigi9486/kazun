@@ -58,10 +58,9 @@ async function pobierzIntencje() {
             return;
         }
 
+        // 1 najnowsza + maksymalnie 3 z archiwum = 4 ostatnie intencje
         const najnowsze = wiersze[wiersze.length - 1];
-        const archiwum = wiersze.slice(0, wiersze.length - 1).reverse();
-
-        // Usunięto zmienną najnowszeDataHTML – data nie pojawia się już na górze
+        const archiwum = wiersze.slice(0, wiersze.length - 1).reverse().slice(0, 3);
 
         let html = `
             <!-- NAJNOWSZE INTENCJE -->
