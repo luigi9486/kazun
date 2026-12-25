@@ -62,10 +62,8 @@ async function pobierzOgloszenia() {
 
         // Najnowszy wpis (ostatni wiersz w tabeli)
         const najnowsze = wiersze[wiersze.length - 1];
-        // Starsze wpisy w odwrotnej kolejności (od najnowszego do najstarszego)
-        const archiwum = wiersze.slice(0, wiersze.length - 1).reverse();
-
-        // Usunięto zmienną najnowszeDataHTML – data nie pojawia się już na górze w najnowszych ogłoszeniach
+        // Maksymalnie 3 starsze wpisy w odwrotnej kolejności (razem 4 ostatnie ogłoszenia)
+        const archiwum = wiersze.slice(0, wiersze.length - 1).reverse().slice(0, 3);
 
         let html = `
             <!-- NAJNOWSZE OGŁOSZENIE -->
