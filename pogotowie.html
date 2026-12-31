@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
@@ -27,7 +27,7 @@
 
         .page-title {
             text-align: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.1rem;
         }
 
         .page-title h1 {
@@ -51,59 +51,60 @@
             text-align: center;
         }
 
-        /* Licznik intencji */
-        .counter-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(214, 158, 46, 0.28);
-            border-radius: 14px;
-            padding: 1.1rem 1.3rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
+        /* Dyskretny licznik intencji */
+        .counter-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0.65rem auto 1.15rem;
         }
 
-        .counter-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-            text-align: center;
+        .counter-strip {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem 0.65rem;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(214, 158, 46, 0.28);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            font-size: 0.84rem;
+            line-height: 1.3;
+            max-width: 100%;
         }
 
         .counter-item {
-            padding: 0.45rem 0.6rem;
-            border-radius: 10px;
-            background: rgba(214, 158, 46, 0.06);
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.3rem;
+            white-space: nowrap;
         }
 
         .counter-value {
-            display: block;
             font-family: 'Georgia', serif;
-            font-size: 1.7rem;
             font-weight: 700;
             color: var(--accent-gold, #d69e2e);
-            line-height: 1.15;
+            font-size: 0.98rem;
         }
 
         .counter-label {
-            display: block;
-            font-size: 0.88rem;
-            opacity: 0.88;
-            margin-top: 0.2rem;
+            opacity: 0.86;
+        }
+
+        .counter-sep {
+            opacity: 0.45;
+            user-select: none;
         }
 
         .counter-note {
-            margin: 0.85rem 0 0;
-            padding-top: 0.65rem;
-            border-top: 1px solid rgba(214, 158, 46, 0.2);
-            font-size: 0.8rem;
-            opacity: 0.78;
-            line-height: 1.45;
+            margin: 0.38rem 0 0;
+            max-width: 520px;
             text-align: center;
-        }
-
-        @media (max-width: 520px) {
-            .counter-grid {
-                grid-template-columns: 1fr;
-            }
+            font-size: 0.72rem;
+            line-height: 1.35;
+            opacity: 0.68;
         }
 
         .form-card {
@@ -222,20 +223,21 @@
             <p>Zostaw swoją intencję – może ją napisać każdy, kto potrzebuje wsparcia modlitewnego.</p>
         </div>
 
-        <!-- LICZNIK INTENCJI -->
-        <section class="counter-card" aria-label="Licznik intencji modlitewnych">
-            <div class="counter-grid">
-                <div class="counter-item">
+        <!-- DYSKRETNY LICZNIK INTENCJI -->
+        <section class="counter-wrap" aria-label="Licznik intencji modlitewnych">
+            <div class="counter-strip" role="status" aria-live="polite" title="Dotyczy wyłącznie intencji wysłanych przez formularz na stronie">
+                <span class="counter-item">
                     <span class="counter-value" id="intencje-ogolem">—</span>
-                    <span class="counter-label">Intencji ogółem od powstania*</span>
-                </div>
-                <div class="counter-item">
+                    <span class="counter-label">ogółem*</span>
+                </span>
+                <span class="counter-sep" aria-hidden="true">·</span>
+                <span class="counter-item">
                     <span class="counter-value" id="intencje-miesiac">—</span>
-                    <span class="counter-label">W tym miesiącu*</span>
-                </div>
+                    <span class="counter-label">w tym miesiącu*</span>
+                </span>
             </div>
             <p class="counter-note">
-                * Dotyczy wyłącznie intencji wysłanych przez formularz na stronie — bez intencji składanych na karteczkach w kościele.
+                * Tylko zgłoszenia z formularza online (bez karteczek z kościoła).
             </p>
         </section>
 
